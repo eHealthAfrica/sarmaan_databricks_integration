@@ -5,7 +5,7 @@ Two ways the Pharmacy data is loaded:
 | | Where | What |
 |---|---|---|
 | **Databricks pipeline** (new) | `pipeline/`, `notebooks/run_pharmacy_pipeline.py` | Kobo → `bronze`, `silver`, `gold`, `restricted` in `eha_ghi_sarmaan_dev` / `eha_ghi_sarmaan_prod` |
-| Postgres scripts (current) | `pharmacy_stager_auditor zamfara.py`, `pharmacy_loader.py` | Kobo → staging Excel + audit PDF → `sarmaan2data.pharmacy_information` |
+| Postgres scripts (current) | `pharmacy_stager.py`, `pharmacy_loader.py` | Kobo → staging Excel + audit PDF → `sarmaan2data.pharmacy_information` |
 
 The tables follow the Pharmacy ERD (`docs/erd/`, live at https://ehealthafrica.github.io/sarmaan_databricks_integration/pharmacy/) and the decisions in `architecture.py`, which are the same as Coverage, AMR and Mortality.
 
@@ -25,7 +25,7 @@ The form has no repeats: one row per pharmacy or drug shop, one table per layer.
 
 **Approval.** The Pharmacy data team only marks the submissions they reject, so for `zamfara_c1` a **blank** Kobo validation status counts as approved (`blank_status_is_approved: true` in `config/kobo_assets.yml`). "Not approved" and "on hold" always stay out of gold. Every run logs the count of each status. (Coverage, AMR and Mortality count only an explicit "approved".)
 
-**Values match Postgres.** Each column is filled the way `pharmacy_stager_auditor zamfara.py` fills it: yes/no answers as `Yes`/`No`, settlement type and gender capitalised, multiple-choice option columns `0`/`1` → `No`/`Yes`, numeric LGA codes from older form versions → LGA name (`map/pharmacy/zamfara_pharmacy_lga_lookup.csv`), and `start_time`, `end_time`, `date_of_consent`, `training_year` stored as dates. `cycle` has no question in the form: it is the round's `cycle` from `config/kobo_assets.yml` (`Year 1`) instead of a constant in the code.
+**Values match Postgres.** Each column is filled the way `pharmacy_stager.py` fills it: yes/no answers as `Yes`/`No`, settlement type and gender capitalised, multiple-choice option columns `0`/`1` → `No`/`Yes`, numeric LGA codes from older form versions → LGA name (`map/pharmacy/zamfara_pharmacy_lga_lookup.csv`), and `start_time`, `end_time`, `date_of_consent`, `training_year` stored as dates. `cycle` has no question in the form: it is the round's `cycle` from `config/kobo_assets.yml` (`Year 1`) instead of a constant in the code.
 
 Column list and gold types: `map/pharmacy/gold_types.csv` (Postgres order).
 

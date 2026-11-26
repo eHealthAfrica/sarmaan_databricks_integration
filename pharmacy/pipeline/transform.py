@@ -14,7 +14,7 @@ layer (the rules are in pharmacy/architecture.py; see the Pharmacy ERD):
               with a blank status also counts as approved.
   restricted  the identifier columns of the gold rows, same key as gold.
 
-Values, as in "pharmacy/pharmacy_stager_auditor zamfara.py" (keep the two in
+Values, as in "pharmacy/pharmacy_stager.py" (keep the two in
 step until the Postgres scripts are retired):
   - each keep row of map/pharmacy/zamfara_pharmacy_map.csv: export column ->
     DB column;

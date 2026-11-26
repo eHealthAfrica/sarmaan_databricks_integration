@@ -5,7 +5,7 @@ Two ways the AMR data is loaded:
 | | Where | What |
 |---|---|---|
 | **Databricks pipeline** (new) | `pipeline/`, `notebooks/run_amr_pipeline.py` | Kobo → `bronze`, `silver`, `gold`, `restricted` in `eha_ghi_sarmaan_dev` / `eha_ghi_sarmaan_prod` |
-| Postgres scripts (current) | `* stager_and_auditor_Zamfara.py`, `* loader LIVE.py` | Kobo → staging Excel + audit PDF → `sarmaan2data.amr_*` |
+| Postgres scripts (current) | `house_stager.py`, `mother_stager.py`, `child_stager.py`, then `house_loader.py`, `mother_loader.py`, `child_loader.py` | Kobo → staging Excel + audit PDF → `sarmaan2data.amr_*` |
 
 The tables follow the AMR ERD (`docs/erd/`, built by `docs/generate_erd.py`) and the decisions in `architecture.py`, which are the same as Coverage.
 
